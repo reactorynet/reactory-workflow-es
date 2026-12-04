@@ -27,14 +27,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Corepack first: this repo pins packageManager: yarn@4.x, and both
-      # setup-node's Yarn cache lookup and the install step itself run `yarn`.
-      # The runner's global Yarn 1 abstains with "this project's package.json
-      # defines packageManager: yarn@4.15.0" and the job dies before install.
+      # Node first, then Corepack, then the Yarn cache. This repo pins
+      # packageManager: yarn@4.x, and both setup-node's Yarn cache lookup and
+      # the install step run `yarn`; a global Yarn 1 abstains with "this
+      # project's package.json defines packageManager: yarn@4.15.0". A runner
+      # without a preinstalled Node has no `corepack` until setup-node has
+      # installed one, so the cache is restored by a second setup-node, which
+      # finds that Node already installed.
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
       - name: Enable Corepack (Yarn 4)
         run: corepack enable
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Restore the Yarn cache
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
@@ -141,12 +149,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Corepack first: same reason as build-and-test — packageManager pins
-      # yarn@4.x, and the providers job shells into core/ to build it.
+      # Node, Corepack, then the Yarn cache: same reason as build-and-test.
+      # packageManager pins yarn@4.x, and this job also shells into core/.
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
       - name: Enable Corepack (Yarn 4)
         run: corepack enable
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Restore the Yarn cache
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
