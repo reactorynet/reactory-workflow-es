@@ -88,12 +88,12 @@ __metadata:
   linkType: soft
 
 "@reactorynet/workflow-es@file:../../core::locator=%40reactorynet%2Fworkflow-es-sample-electron%40workspace%3A.":
-  version: 2.3.6-reactory.2
-  resolution: "@reactorynet/workflow-es@file:../../core#../../core::hash=dbf3e6&locator=%40reactorynet%2Fworkflow-es-sample-electron%40workspace%3A."
+  version: 3.0.0
+  resolution: "@reactorynet/workflow-es@file:../../core#../../core::hash=d0bc86&locator=%40reactorynet%2Fworkflow-es-sample-electron%40workspace%3A."
   dependencies:
     inversify: "npm:^6.0.0"
     reflect-metadata: "npm:^0.2.0"
-  checksum: 10c0/bb16d11aafbccf3ca3088e3c5de78260ad8923b301f8fe7e9d80cf320c194d0818151bd90b1ec5e040982d6d2652f41bf10afa315da9ade6c0293e4fafbf12b1
+  checksum: 10c0/4f7906337565588da08def9f52459661a97ae2c44986fda802a8a2ce64ae564cf542b9b83a99dcc1c4c61280bb22eb8248147f24098a95d75edc3f756f6dadba
   languageName: node
   linkType: hard
 
@@ -292,13 +292,13 @@ __metadata:
   linkType: hard
 
 "cross-spawn@npm:^7.0.6":
-  version: 7.0.6
-  resolution: "cross-spawn@npm:7.0.6"
+  version: 7.1.2
+  resolution: "cross-spawn@npm:7.1.2"
   dependencies:
     path-key: "npm:^3.1.0"
     shebang-command: "npm:^2.0.0"
     which: "npm:^2.0.1"
-  checksum: 10c0/053ea8b2135caff68a9e81470e845613e374e7309a47731e81639de3eaeb90c3d01af0e0b44d2ab9d50b43467223b88567dfeb3262db942dc063b9976718ffc1
+  checksum: 10c0/cecdc14aceff68436dd7472d0a64dc26c7e60bdd976089380c0ec2fccb8fe6ac31a9c4832f573f28b4b6e4c8c091baae8ea93ce4254ad26934b590cad26680d1
   languageName: node
   linkType: hard
 
