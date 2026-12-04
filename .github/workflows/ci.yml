@@ -1,3 +1,8 @@
+# Runners: jobs read the runner label from repository variables, so a mirror or
+# fork can run this workflow on its own runners. With them unset, every job runs
+# on the same GitHub-hosted runner as before.
+#   CI_RUNNER         jobs that need no Docker (default: ubuntu-latest)
+#   CI_RUNNER_DOCKER  jobs that start service containers (default: ubuntu-latest)
 name: CI
 
 on:
@@ -9,7 +14,7 @@ on:
 jobs:
   build-and-test:
     name: Build & Test
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
 
     strategy:
       matrix:
@@ -74,7 +79,7 @@ jobs:
 
   providers:
     name: Providers (${{ matrix.provider }}, Node ${{ matrix.node-version }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER_DOCKER || 'ubuntu-latest' }}
     needs: build-and-test
 
     strategy:
